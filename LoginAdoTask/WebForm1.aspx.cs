@@ -35,33 +35,33 @@ namespace LoginAdoTask
             }
         }
 
+ protected void btnRegister_Click(object sender, EventArgs e)
+ {
+     string email = txtEmail.Text;
+     string password = txtPassword.Text;
 
-        protected void btnLogin_Click(object sender, EventArgs e)
-        {
-            string email = txtEmail.Text;
-            string password = txtPassword.Text;
+     using (SqlConnection con = new SqlConnection(conStr))
+     {
+         string query = "INSERT INTO Logins (Email, Password) VALUES (@Email, @Password)";
 
-            using (SqlConnection con = new SqlConnection(conStr))
-            {
-                string query = "SELECT COUNT(*) FROM Logins WHERE Email=@Email AND Password=@Password";
+         SqlCommand cmd = new SqlCommand(query, con);
+         cmd.Parameters.AddWithValue("@Email", email);
+         cmd.Parameters.AddWithValue("@Password", password);
 
-                SqlCommand cmd = new SqlCommand(query, con);
-                cmd.Parameters.AddWithValue("@Email", email);
-                cmd.Parameters.AddWithValue("@Password", password);
+         con.Open();
+         int rows = cmd.ExecuteNonQuery();
 
-                con.Open();
-                int i = (int)cmd.ExecuteScalar();
-
-                if (i > 0)
-                {
-                    lblMessage.Text = "Login Successful";
-                }
-                else
-                {
-                    lblMessage.Text = "Invalid Email or Password";
-                }
-            }
-        }
+         if (rows > 0)
+         {
+             lblMessage.Text = "Registration Successful";
+             LoadGrid();   
+         }
+         else
+         {
+             lblMessage.Text = "Registration Failed";
+         }
+     }
+        
         
     }
 }
