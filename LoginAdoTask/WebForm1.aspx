@@ -19,8 +19,9 @@
             <asp:TextBox ID="txtPassword" runat="server" TextMode="Password"></asp:TextBox>
             <br /><br />
 
-            <asp:Button ID="btnLogin" runat="server" Text="Login" OnClick="btnLogin_Click" />
-            <br /><br />
+                    <asp:Button ID="btnRegister" runat="server" Text="Register" OnClick="btnRegister_Click" />
+<br /><br />
+
 
             <asp:Label ID="lblMessage" runat="server" ForeColor="Red"></asp:Label>
                    <h2>Login Users List</h2>
